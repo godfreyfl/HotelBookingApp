@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">HotelBookingApp</string>
+    <string name="email">Почта:</string>
+    <string name="password">Пароль:</string>
+    <string name="sign_in">Вход</string>
+    <string name="welcome">Добро пожаловать!</string>
+    <string name="registration">Регистрация</string>
+</resources>
