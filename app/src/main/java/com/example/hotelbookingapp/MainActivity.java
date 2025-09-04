@@ -62,6 +62,10 @@ public class MainActivity extends AppCompatActivity {
         FirebaseUser currentUser = mAuth.getCurrentUser();
         if(currentUser != null){
             updateUI(currentUser);
+        } else {
+            // Пользователь не авторизован, остаемся на этом экране
+            editTextEmail.setText("");
+            editTextPassword.setText("");
         }
     }
 

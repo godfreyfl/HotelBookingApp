@@ -37,23 +37,12 @@ public class HotelsAdapter extends RecyclerView.Adapter<HotelsAdapter.HotelViewH
 
         holder.hotelName.setText(hotel.getName());
         holder.hotelLocation.setText(hotel.getLocation());
+        holder.hotelPrice.setText("от " + hotel.getPrice() + " ₽");
+        holder.hotelRating.setText(String.format("%.1f", hotel.getRating()));
 
-        // Получаем минимальную цену среди всех номеров
-        int minPrice = Integer.MAX_VALUE;
-        StringBuilder roomTypes = new StringBuilder();
-        for (Room room : hotel.getRooms()) {
-            if (room.getPricePerNight() < minPrice) {
-                minPrice = room.getPricePerNight();
-            }
-            if (roomTypes.length() > 0) roomTypes.append(", ");
-            roomTypes.append(room.getType());
-        }
-
-        holder.hotelMinPrice.setText("от " + minPrice + " ₽");
-        holder.hotelRoomTypes.setText("Номера: " + roomTypes.toString());
-
+        // Загружаем изображение из ресурсов
         Glide.with(holder.itemView.getContext())
-                .load(hotel.getImageUrl())
+                .load(hotel.getImageResId())
                 .placeholder(R.drawable.placeholder_hotel)
                 .into(holder.hotelImage);
 
@@ -69,16 +58,16 @@ public class HotelsAdapter extends RecyclerView.Adapter<HotelsAdapter.HotelViewH
         final ImageView hotelImage;
         final TextView hotelName;
         final TextView hotelLocation;
-        final TextView hotelRoomTypes;
-        final TextView hotelMinPrice;
+        final TextView hotelPrice;
+        final TextView hotelRating;
 
         public HotelViewHolder(@NonNull View itemView) {
             super(itemView);
             hotelImage = itemView.findViewById(R.id.hotelImage);
             hotelName = itemView.findViewById(R.id.hotelName);
             hotelLocation = itemView.findViewById(R.id.hotelLocation);
-            hotelRoomTypes = itemView.findViewById(R.id.hotelRoomTypes);
-            hotelMinPrice = itemView.findViewById(R.id.hotelMinPrice);
+            hotelPrice = itemView.findViewById(R.id.hotelPrice);
+            hotelRating = itemView.findViewById(R.id.hotelRating);
         }
     }
 }
